@@ -1,25 +1,39 @@
-# RedApple documentation
+# RedApple: documentation
 
-This folder documents the RedApple repository. The repo is a collection of C++ study snippets, a test harness, and reference material. The docs describe what the code does, where it lives, and why it is built that way.
+RedApple is a personal study repository of C++ programs for competitive programming and data structures, with a small test harness, reference files and course material. It has no server and no build system. The programs are run from a terminal.
 
-## What is in this folder
+## The five pillars
 
-| Folder or file | Holds |
-|----------------|-------|
-| [architecture/](architecture/README.md) | The arc42 architecture documentation, in twelve sections. |
-| [adr/](adr/README.md) | Architecture decision records. Each file records one decision. The template is in [adr/template.md](adr/template.md). |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | The requirements traceability matrix. It links each requirement to its design, code and tests. |
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context → containers → components → code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement → design → code → test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-## Docs as code
+## Where to start
 
-These rules apply to every change in this repo:
+| You are… | Read |
+|----------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) and [arc42 §10 Quality requirements](02-arc42/10-quality-requirements.md) |
+| Running the programs | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
 
-1. Docs live in the repo, next to the code they describe. They are Markdown files, and diagrams are written in Mermaid so that they render on GitHub.
-2. A change to the code and the docs that describe it go in the same pull request.
-3. A new architectural decision gets a new ADR in `docs/adr/`. An accepted ADR is never rewritten. To change a decision, write a new ADR that supersedes the old one.
-4. The requirements traceability matrix gets one row for every new requirement.
-5. Docs must not contain secrets. Environment variable names may appear, but their values may not.
+## Other documentation
 
-## Status of this docs set
+These files are outside `docs/` and were not changed by this docs set:
 
-Written on 2026-12-05 from a static reading of the files. Nothing was compiled, run or tested while writing. The test harness result is not recorded here. The root `ARCHITECTURE.md`, `CLAUDE.md` and the root `README.md` are not changed by this docs set.
+- [`README.md`](../README.md): the repository's own overview of its folders and the test command.
+- [`ARCHITECTURE.md`](../ARCHITECTURE.md): an earlier directory map. It does not record decisions.
+- [`CLAUDE.md`](../CLAUDE.md): notes for AI coding assistants about the repository.
+
+No other files exist in `docs/`.
+
+## Status
+
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `8565284` | Whole repository. Moved to the numbered layout; facts re-checked against the code at `8565284`. |
+| 2026-12-05 | `d0c4605` | Whole repository. First docs set, in the older layout. |
